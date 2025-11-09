@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Recruitment Portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #007bff;
+            padding: 15px 30px;
+            color: white;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+        }
+        nav ul li {
+            margin: 0 15px;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+        }
+        .auth-buttons .btn {
+            padding: 10px 20px;
+            margin-left: 10px;
+            background-color: white;
+            color: #007bff;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .auth-buttons .signup {
+            background-color: #28a745;
+            color: white;
+        }
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            background: linear-gradient(to right, #007bff, #00c6ff);
+            color: white;
+        }
+        .hero h1 {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+        .about, .features {
+            padding: 50px 20px;
+            text-align: center;
+        }
+        .feature-list {
+            display: flex;
+            justify-content: center;
+        }
+        .feature {
+            margin: 20px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            width: 300px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+        .feature:hover {
+            transform: scale(1.05);
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+        }
+                footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #007bff;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="logo">HR Portal</div>
+        <nav>
+            <ul>
+                <li><a href="HomePage.html">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="auth-buttons">
+            <a href="loginpage.html" class="btn">Login</a>
+            <a href="SignupPage.html" class="btn signup">Sign Up</a>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Find Your Dream Job or Hire Top Talent</h1>
+        <p>Join us and streamline your recruitment process today!</p>
+        <a href="SignupPage.html" class="btn signup">Get Started</a>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about" class="about">
+        <h2>About Our Platform</h2>
+        <p>We connect top talent with the best companies. Whether you're looking for your dream job or trying to hire the best candidates, we make recruitment easy and efficient.</p>
+    </section>
+    
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <h2>Key Features</h2>
+        <div class="feature-list">
+            
+            <div class="feature" onclick="location.href='loginpage.html'">
+                
+                <h3>For Candidates</h3>
+                <p>Browse jobs, apply easily, and track your applications in real time.</p>
+                
+            </div>
+        
+            <div class="feature" onclick="location.href='loginpage.html'">
+                
+                <h3>For Recruiters</h3>
+                <p>Post jobs, manage applications, and schedule interviews effortlessly.</p>
+                
+            </div>
+            
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 HR Recruitment Portal. All rights reserved.</p>
+    </footer>
+</body>
+</html>
+

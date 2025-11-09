@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url(img4.webp) no-repeat center center/cover;
+        }
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: -1;
+        }
+        .dashboard-container {
+            display: flex;
+            position: relative;
+        }
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(135deg, #2c3e50, #4ca1af);
+            color: white;
+            height: 100vh;
+            padding: 20px;
+            position: fixed;
+            left: -250px;
+            transition: left 0.5s ease-in-out;
+            box-shadow: 4px 0 10px rgba(0, 0, 0, 0.2);
+        }
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+        .sidebar ul li {
+            padding: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            transition: background 0.3s;
+        }
+        .sidebar ul li a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            font-weight: bold;
+        }
+        .sidebar ul li:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        .menu-button {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: #2c3e50;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            cursor: pointer;
+            border-radius: 5px;
+            z-index: 1000;
+            font-size: 18px;
+            transition: background 0.3s;
+        }
+        .menu-button:hover {
+            background: #1a252f;
+        }
+        .dashboard-content {
+            margin-left: 20px;
+            padding: 20px;
+            width: 100%;
+            transition: margin-left 0.5s ease-in-out;
+            position: relative;
+            color: white;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 30%;
+            transition: transform 0.3s;
+            cursor: pointer;
+            color: white;
+        }
+        .card:hover {
+            transform: scale(1.05);
+        }
+        .image-gallery {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+        }
+        .image-gallery img {
+            width: 30%;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        .image-gallery img:hover {
+            transform: scale(1.05);
+        }
+        .footer {
+            text-align: center;
+            padding: 15px;
+            background: #2c3e50;
+            color: white;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay"></div>
+    <button class="menu-button" onclick="toggleSidebar()">☰</button>
+    <div class="dashboard-container">
+        <nav class="sidebar" id="sidebar">
+            <h2>HR Dashboard</h2>
+            <ul>
+                <li><a href="jobpost.html">Post a New Job</a></li>
+                <li><a href="#">Manage Job Listings</a></li>
+                <li><a href="applicants.html">View Applications</a></li>
+                <li><a href="interview.html">Schedule Interviews</a></li>
+                <li><a href="loginpage.html">Logout</a></li>
+            </ul>
+        </nav>
+
+        <main class="dashboard-content" id="content">
+            <header>
+                <h1>Welcome, HR Manager</h1>
+                <p>Your recruitment process simplified</p>
+            </header>
+
+            <section class="stats">
+                <div class="card" onclick="location.href='#jobs'">
+                    <h3>Total Jobs Posted</h3>
+                    <p>10</p>
+                </div>
+                <div class="card" onclick="location.href='#applications'">
+                    <h3>Open Applications</h3>
+                    <p>25</p>
+                </div>
+                <div class="card" onclick="location.href='#interviews'">
+                    <h3>Upcoming Interviews</h3>
+                    <p>5</p>
+                </div>
+            </section>
+
+            <section class="image-gallery">
+                <img src="img1.jpg" alt="HR management">
+                <img src="img2.jpeg" alt="Hiring process">
+                <img src="img3.jpg" alt="Interview setup">
+            </section>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p>Need Help? <a href="#">Contact Us</a></p>
+    </footer>
+
+    <script>
+        function toggleSidebar() {
+            let sidebar = document.getElementById("sidebar");
+            let content = document.getElementById("content");
+            if (sidebar.style.left === "-250px") {
+                sidebar.style.left = "0";
+                content.style.marginLeft = "270px";
+            } else {
+                sidebar.style.left = "-250px";
+                content.style.marginLeft = "20px";
+            }
+        }
+    </script>
+</body>
+</html>

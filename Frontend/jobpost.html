@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post a Job</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+            background: linear-gradient(to bottom right, #2b5876, #4e4376);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            color: white;
+        }
+        .menu-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: #ffcc00;
+            color: black;
+            border: none;
+            padding: 10px 15px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            z-index: 1100;
+            transition: 0.3s ease;
+        }
+        .menu-btn:hover {
+            background: #e6b800;
+        }
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 20px;
+            position: fixed;
+            left: -250px;
+            top: 0;
+            transition: left 0.3s ease-in-out;
+            z-index: 1000;
+        }
+        .sidebar.active {
+            left: 0;
+        }
+        .sidebar h3 {
+            color: #ffcc00;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .sidebar ul {
+            list-style: none;
+        }
+        .sidebar ul li {
+            margin: 15px 0;
+        }
+        .sidebar ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        .sidebar ul li a:hover {
+            color: #ffcc00;
+        }
+        .content {
+            margin-left: auto;
+            margin-right: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            width: 100%;
+        }
+        .job-post-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.5);
+            width: 50%;
+            text-align: center;
+        }
+        .job-post-container h2 {
+            margin-bottom: 20px;
+            font-size: 24px;
+            color: #ffcc00;
+        }
+        form {
+            width: 100%;
+        }
+        form input, form select, form textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: none;
+            outline: none;
+            background: rgba(255, 255, 255, 0.8);
+        }
+        form textarea {
+            resize: none;
+        }
+        form button {
+            width: 100%;
+            padding: 12px;
+            background: #ffcc00;
+            color: black;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+        form button:hover {
+            background: #e6b800;
+        }
+        footer {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 10px 0;
+            text-align: center;
+            color: white;
+            position: absolute;
+            bottom: 0;
+        }
+    </style>
+    <script>
+        function toggleSidebar() {
+            let sidebar = document.querySelector('.sidebar');
+            let button = document.querySelector('.menu-btn');
+            sidebar.classList.toggle('active');
+            button.textContent = sidebar.classList.contains('active') ? '✖ Close' : '☰ Menu';
+        }
+    </script>
+</head>
+<body>
+    <button class="menu-btn" onclick="toggleSidebar()">☰ Menu</button>
+    <div class="sidebar">
+        <h3>HR Dashboard</h3>
+        <ul>
+            <li><a href="hr dashboard.html">Dashboard</a></li>
+            <li><a href="jobpost.html">Post a Job</a></li>
+            <li><a href="applicants.html">View Applicants</a></li>
+            <li><a href="interview.html">Interview Scheduling</a></li>
+            <li><a href="settings.html">Settings</a></li>
+        </ul>
+    </div>
+    <div class="content">
+        <header><h1>HR Job Portal - Post a Job</h1></header>
+        <div class="job-post-container">
+            <h2>Post a Job</h2>
+            <form action="#" method="post">
+                <input type="text" id="job-title" name="job-title" placeholder="Job Title" required>
+                <input type="text" id="company-name" name="company-name" placeholder="Company Name" required>
+                
+                <select id="job-type" name="job-type" required>
+                    <option value="">Select Job Type</option>
+                    <option value="Full-Time">Full-Time</option>
+                    <option value="Part-Time">Part-Time</option>
+                    <option value="Contract">Contract</option>
+                    <option value="Internship">Internship</option>
+                </select>
+                
+                <select id="job-visibility" name="job-visibility" required>
+                    <option value="">Job Posting Visibility</option>
+                    <option value="Internal">Internal Employees Only</option>
+                    <option value="External">External Candidates Only</option>
+                    <option value="Both">Both Internal and External</option>
+                </select>
+                
+                <textarea id="job-description" name="job-description" placeholder="Job Description" rows="4" required></textarea>
+                <input type="text" id="location" name="location" placeholder="Location" required>
+                
+                <button type="submit">Post Job</button>
+            </form>
+        </div>
+    </div>
+    <footer>© 2025 HR Recruitment System | All Rights Reserved</footer>
+</body>
+</html>

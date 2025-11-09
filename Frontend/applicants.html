@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Applicants</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            position: relative;
+        }
+        .background-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: url(img3.jpg) no-repeat center center/cover;
+            filter: blur(5px);
+            z-index: -1;
+        }
+        .sidebar {
+            width: 280px;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.95);
+            padding: 20px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            transition: left 0.3s ease-in-out;
+            z-index: 1000;
+        }
+        .sidebar h3 {
+            color: #ffcc00;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+        .sidebar ul li {
+            margin: 20px 0;
+        }
+        .sidebar ul li a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 15px;
+            font-size: 18px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            transition: 0.3s;
+            text-align: center;
+        }
+        .sidebar ul li a:hover {
+            background: #ffcc00;
+            color: black;
+        }
+        .content {
+            margin-left: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 80%;
+            padding: 20px;
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+        header {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 15px 0;
+            text-align: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            position: relative;
+            z-index: 1;
+        }
+        .applicants-container {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.3);
+            width: 90%;
+            color: #f8f9fa;
+            text-align: center;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        table, th, td {
+            border: 1px solid white;
+        }
+        th, td {
+            padding: 15px;
+            text-align: center;
+            font-size: 16px;
+        }
+        th {
+            background: #ffcc00;
+            color: black;
+        }
+        button {
+            background-color: #ffcc00;
+            color: black;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #e6b800;
+        }
+        footer {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 10px 0;
+            text-align: center;
+            color: white;
+            position: relative;
+            bottom: 0;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-container"></div>
+    <header>HR Job Portal - View Applicants</header>
+    <div class="sidebar">
+        <h3>HR Dashboard</h3>
+        <ul>
+            <li><a href="#">Dashboard</a></li>
+            <li><a href="#">Post a Job</a></li>
+            <li><a href="#">View Applicants</a></li>
+            <li><a href="#">Interview Scheduling</a></li>
+            <li><a href="#">Settings</a></li>
+        </ul>
+    </div>
+    <div class="content">
+        <div class="applicants-container">
+            <h2>Applicants List</h2>
+            <table>
+                <tr>
+                    <th>Name</th>
+                    <th>Job Applied</th>
+                    <th>Status</th>
+                    <th>Resume</th>
+                    <th>Actions</th>
+                </tr>
+                <tr>
+                    <td>John Doe</td>
+                    <td>Software Engineer</td>
+                    <td>Pending</td>
+                    <td><a href="#" style="color: #ffcc00;">View Resume</a></td>
+                    <td>
+                        <button>Schedule Interview</button>
+                        <button>Reject</button>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    <footer>© 2025 HR Recruitment System | All Rights Reserved</footer>
+</body>
+</html>

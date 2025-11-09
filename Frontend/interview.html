@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Scheduling</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            position: relative;
+        }
+        .background-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: url(img3.jpg) no-repeat center center/cover;
+            filter: blur(5px);
+            z-index: -1;
+        }
+        .sidebar {
+            width: 300px;
+            height: 100vh;
+            background: linear-gradient(to bottom, #1e3c72, #2a5298);
+            padding: 20px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 1000;
+        }
+        .sidebar h3 {
+            color: #ffcc00;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+        .sidebar ul li {
+            margin: 15px 0;
+        }
+        .sidebar ul li a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            padding: 12px;
+            font-size: 18px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            transition: 0.3s;
+            text-align: center;
+        }
+        .sidebar ul li a:hover {
+            background: #ffcc00;
+            color: black;
+        }
+        .content {
+            margin-left: 320px;
+            width: 75%;
+            padding: 20px;
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+        header, footer {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 15px 0;
+            text-align: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            position: relative;
+            z-index: 1;
+        }
+        .interview-container {
+            background: rgba(0, 0, 0, 0.85);
+            padding: 40px;
+            border-radius: 12px;
+            width: 90%;
+            color: #f8f9fa;
+            text-align: center;
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 15px;
+            text-align: center;
+            font-size: 16px;
+            border: 1px solid white;
+        }
+        th {
+            background: #ff6f61;
+            color: white;
+        }
+        .quote {
+            margin-top: 20px;
+            font-style: italic;
+            color: #ffcc00;
+            font-size: 18px;
+            text-align: center;
+        }
+        button {
+            background-color: #32a852;
+            color: white;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #288c44;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-container"></div>
+    <header>HR Job Portal - Interview Scheduling</header>
+    <div class="sidebar">
+        <h3>HR Dashboard</h3>
+        <ul>
+            <li><a href="#">Dashboard</a></li>
+            <li><a href="#">Post a Job</a></li>
+            <li><a href="#">View Applicants</a></li>
+            <li><a href="#">Interview Scheduling</a></li>
+            <li><a href="#">Settings</a></li>
+        </ul>
+    </div>
+    <div class="content">
+        <div class="interview-container">
+            <h2>Schedule Interviews</h2>
+            <table>
+                <tr>
+                    <th>Candidate Name</th>
+                    <th>Position</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Actions</th>
+                </tr>
+                <tr>
+                    <td>Jane Doe</td>
+                    <td>Data Analyst</td>
+                    <td><input type="date"></td>
+                    <td><input type="time"></td>
+                    <td>
+                        <button>Confirm</button>
+                        <button>Reschedule</button>
+                    </td>
+                </tr>
+            </table>
+            <p class="quote">"The best way to predict the future is to create it." - Peter Drucker</p>
+        </div>
+    </div>
+    <footer>© 2025 HR Recruitment System | All Rights Reserved</footer>
+</body>
+</html>

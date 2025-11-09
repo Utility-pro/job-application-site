@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Status</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            position: relative;
+            color: white;
+        }
+        .background-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: url(img3.jpg) no-repeat center center/cover;
+            filter: blur(5px);
+            z-index: -1;
+        }
+        .navbar {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 15px 0;
+            text-align: center;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 30px;
+        }
+        .navbar h1 {
+            font-size: 24px;
+            color: #ffcc00;
+        }
+        .navbar ul {
+            list-style: none;
+            display: flex;
+        }
+        .navbar ul li {
+            margin: 0 15px;
+        }
+        .navbar ul li a {
+            text-decoration: none;
+            color: white;
+            font-size: 18px;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+        .navbar ul li a:hover {
+            background: #ffcc00;
+            color: black;
+        }
+        .content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px;
+            position: relative;
+            z-index: 1;
+        }
+        .status-container {
+            background: rgba(0, 0, 0, 0.85);
+            padding: 30px;
+            border-radius: 12px;
+            width: 70%;
+            box-shadow: 0px 4px 20px rgba(255, 255, 255, 0.3);
+            text-align: center;
+        }
+        .status-container h2 {
+            margin-bottom: 20px;
+            color: #ffcc00;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 15px;
+            text-align: center;
+            font-size: 16px;
+            border: 1px solid white;
+        }
+        th {
+            background: #ffcc00;
+            color: black;
+        }
+        .status-pending {
+            color: orange;
+            font-weight: bold;
+        }
+        .status-scheduled {
+            color: lightblue;
+            font-weight: bold;
+        }
+        .status-completed {
+            color: lightgreen;
+            font-weight: bold;
+        }
+        .status-rejected {
+            color: red;
+            font-weight: bold;
+        }
+        .quote {
+            margin-top: 20px;
+            font-style: italic;
+            color: #ffcc00;
+            font-size: 18px;
+            text-align: center;
+        }
+        footer {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            padding: 10px 0;
+            text-align: center;
+            color: white;
+            position: relative;
+            bottom: 0;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-container"></div>
+    <div class="navbar">
+        <h1>Interview Status</h1>
+        <ul>
+            <li><a href="#">Dashboard</a></li>
+            <li><a href="#">Job Postings</a></li>
+            <li><a href="#">Apply for Jobs</a></li>
+            <li><a href="#">Interviews</a></li>
+            <li><a href="#">Settings</a></li>
+        </ul>
+    </div>
+    <div class="content">
+        <div class="status-container">
+            <h2>Track Your Interviews</h2>
+            <table>
+                <tr>
+                    <th>Job Title</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                </tr>
+                <tr>
+                    <td>Software Engineer</td>
+                    <td>March 10, 2025</td>
+                    <td>10:00 AM</td>
+                    <td class="status-scheduled">Scheduled</td>
+                </tr>
+                <tr>
+                    <td>Marketing Manager</td>
+                    <td>March 12, 2025</td>
+                    <td>2:00 PM</td>
+                    <td class="status-pending">Pending</td>
+                </tr>
+                <tr>
+                    <td>Data Analyst</td>
+                    <td>March 5, 2025</td>
+                    <td>11:00 AM</td>
+                    <td class="status-completed">Completed</td>
+                </tr>
+                <tr>
+                    <td>Project Manager</td>
+                    <td>March 8, 2025</td>
+                    <td>9:30 AM</td>
+                    <td class="status-rejected">Rejected</td>
+                </tr>
+            </table>
+            <p class="quote">"Your success is determined by your own confidence and perseverance." - Michelle Obama</p>
+        </div>
+    </div>
+    <footer>© 2025 Internal Employee Portal | All Rights Reserved</footer>
+</body>
+</html>
